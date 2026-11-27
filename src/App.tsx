@@ -93,8 +93,8 @@ function TokenPanel({
   return (
     <div
       className={`token-panel flex min-w-0 flex-1 flex-col gap-4 rounded-xl p-6 transition-[box-shadow,transform] ${
-        dark ? "bg-[#33332A] text-[#F6F2EC]" : "bg-white text-[#17160F]"
-      } ${active ? "ring-2 ring-[#B6481D] ring-offset-2 ring-offset-black" : ""}`}
+        dark ? "border border-[#3D3933] bg-[#24221F] text-[#F6F2EC]" : "bg-white text-[#17160F]"
+      } ${active ? "ring-2 ring-[#D98B61] ring-offset-2 ring-offset-[#141311]" : ""}`}
       onClick={onSelect}
       role="group"
       aria-label={`${mode} semantic token roles`}
@@ -133,7 +133,7 @@ function TokenPanel({
 
 export default function App() {
   const [copied, setCopied] = useState("");
-  const [theme, setTheme] = useState<"Light" | "Dark">("Light");
+  const [theme, setTheme] = useState<"Light" | "Dark">("Dark");
 
   const copyValue = async (label: string, value: string) => {
     try {
@@ -146,9 +146,9 @@ export default function App() {
   };
 
   return (
-    <main className="min-h-screen bg-black p-5 text-[#F6F2EC] sm:p-8 xl:p-12 [&>div>p]:text-[#AB937D] [&_section>p]:text-[#AB937D] [&_.type-row>div]:text-[#AB937D]">
+    <main className="min-h-screen bg-[#141311] p-5 text-[#F6F2EC] sm:p-8 xl:p-12 [&>div>p]:text-[#C2B5A8] [&_section>p]:text-[#C2B5A8] [&_.type-row>div]:text-[#C2B5A8]">
       <div className="mx-auto flex w-full max-w-[1344px] flex-col gap-8">
-        <p className="font-semibold text-[14px] leading-5 text-[#B6481D]">EARTH / DESIGN SYSTEM</p>
+        <p className="font-semibold text-[14px] leading-5">EARTH / DESIGN SYSTEM · DARK</p>
         <h1 className="font-semibold text-[40px] leading-[48px] sm:text-[48px] sm:leading-[56px]">
           Grounded in color.
           <br />
@@ -314,13 +314,13 @@ export default function App() {
           <div className="grid grid-cols-2 gap-6 md:grid-cols-3 xl:grid-cols-6">
             {radii.map(([radius, note]) => (
               <button
-                className="flex min-h-28 flex-col items-start gap-4 bg-white p-6 text-left text-[#17160F] transition-shadow hover:shadow-md"
+                className="flex min-h-28 flex-col items-start gap-4 border border-[#3D3933] bg-[#24221F] p-6 text-left text-[#F6F2EC] transition-colors hover:bg-[#302D28]"
                 key={radius}
                 style={{ borderRadius: `${radius}px` }}
                 onClick={() => copyValue(`Radius ${radius}`, `${radius}px`)}
               >
                 <strong className="text-[14px] leading-5">Radius {radius}</strong>
-                <span className="text-[14px] leading-5 text-[#6A594A]">{note}</span>
+                <span className="text-[14px] leading-5 text-[#C2B5A8]">{note}</span>
               </button>
             ))}
           </div>
@@ -353,16 +353,16 @@ export default function App() {
                 "Use Earth text and paint styles. Bind spacing and radius variables instead of typing one-off values. Publish this file to share the library.",
               ],
             ].map(([title, body]) => (
-              <article className="rounded-xl bg-white p-6 text-[#17160F]" key={title}>
+              <article className="rounded-xl border border-[#3D3933] bg-[#24221F] p-6 text-[#F6F2EC]" key={title}>
                 <h3 className="mb-3 font-semibold text-[20px] leading-7">{title}</h3>
-                <p className="text-[16px] leading-6 text-[#6A594A]">{body}</p>
+                <p className="text-[16px] leading-6 text-[#C2B5A8]">{body}</p>
               </article>
             ))}
           </div>
         </section>
       </div>
       <div
-        className={`fixed bottom-6 left-1/2 z-10 -translate-x-1/2 rounded-full bg-[#17160F] px-5 py-3 text-[14px] font-semibold text-white shadow-lg transition-all ${
+        className={`fixed bottom-6 left-1/2 z-10 -translate-x-1/2 rounded-full border border-[#5B5249] bg-[#302D28] px-5 py-3 text-[14px] font-semibold text-white shadow-lg transition-all ${
           copied ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"
         }`}
         role="status"
