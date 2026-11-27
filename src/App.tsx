@@ -94,7 +94,7 @@ function TokenPanel({
     <div
       className={`token-panel flex min-w-0 flex-1 flex-col gap-4 rounded-xl p-6 transition-[box-shadow,transform] ${
         dark ? "bg-[#33332A] text-[#F6F2EC]" : "bg-white text-[#17160F]"
-      } ${active ? "ring-2 ring-[#B6481D] ring-offset-2 ring-offset-[#F6F2EC]" : ""}`}
+      } ${active ? "ring-2 ring-[#B6481D] ring-offset-2 ring-offset-[#E5DBD0]" : ""}`}
       onClick={onSelect}
       role="group"
       aria-label={`${mode} semantic token roles`}
@@ -146,7 +146,7 @@ export default function App() {
   };
 
   return (
-    <main className="min-h-screen bg-[#F6F2EC] p-5 text-[#17160F] sm:p-8 xl:p-12">
+    <main className="min-h-screen bg-[#E5DBD0] p-5 text-[#17160F] sm:p-8 xl:p-12">
       <div className="mx-auto flex w-full max-w-[1344px] flex-col gap-8">
         <p className="font-semibold text-[14px] leading-5 text-[#B6481D]">EARTH / DESIGN SYSTEM</p>
         <h1 className="font-semibold text-[40px] leading-[48px] sm:text-[48px] sm:leading-[56px]">
