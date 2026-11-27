@@ -70,7 +70,7 @@ const radii = [
 
 function SectionHeading({ number, children }: { number: string; children: React.ReactNode }) {
   return (
-    <h2 className="font-semibold text-[32px] leading-[40px] text-[#17160F]">
+    <h2 className="font-semibold text-[32px] leading-[40px] text-[#F6F2EC]">
       {number} / {children}
     </h2>
   );
@@ -94,7 +94,7 @@ function TokenPanel({
     <div
       className={`token-panel flex min-w-0 flex-1 flex-col gap-4 rounded-xl p-6 transition-[box-shadow,transform] ${
         dark ? "bg-[#33332A] text-[#F6F2EC]" : "bg-white text-[#17160F]"
-      } ${active ? "ring-2 ring-[#B6481D] ring-offset-2 ring-offset-[#E5DBD0]" : ""}`}
+      } ${active ? "ring-2 ring-[#B6481D] ring-offset-2 ring-offset-black" : ""}`}
       onClick={onSelect}
       role="group"
       aria-label={`${mode} semantic token roles`}
@@ -146,7 +146,7 @@ export default function App() {
   };
 
   return (
-    <main className="min-h-screen bg-[#E5DBD0] p-5 text-[#17160F] sm:p-8 xl:p-12">
+    <main className="min-h-screen bg-black p-5 text-[#F6F2EC] sm:p-8 xl:p-12 [&>div>p]:text-[#AB937D] [&_section>p]:text-[#AB937D] [&_.type-row>div]:text-[#AB937D]">
       <div className="mx-auto flex w-full max-w-[1344px] flex-col gap-8">
         <p className="font-semibold text-[14px] leading-5 text-[#B6481D]">EARTH / DESIGN SYSTEM</p>
         <h1 className="font-semibold text-[40px] leading-[48px] sm:text-[48px] sm:leading-[56px]">
@@ -191,7 +191,7 @@ export default function App() {
             ].map(([name, value]) => (
               <button
                 key={name}
-                className="p-4 text-left font-semibold text-[14px] leading-5 hover:ring-2 hover:ring-[#B6481D]"
+                className="p-4 text-left font-semibold text-[14px] leading-5 text-[#17160F] hover:ring-2 hover:ring-[#B6481D]"
                 style={{ backgroundColor: value }}
                 onClick={() => copyValue(name, value)}
               >
@@ -314,7 +314,7 @@ export default function App() {
           <div className="grid grid-cols-2 gap-6 md:grid-cols-3 xl:grid-cols-6">
             {radii.map(([radius, note]) => (
               <button
-                className="flex min-h-28 flex-col items-start gap-4 bg-white p-6 text-left transition-shadow hover:shadow-md"
+                className="flex min-h-28 flex-col items-start gap-4 bg-white p-6 text-left text-[#17160F] transition-shadow hover:shadow-md"
                 key={radius}
                 style={{ borderRadius: `${radius}px` }}
                 onClick={() => copyValue(`Radius ${radius}`, `${radius}px`)}
@@ -353,7 +353,7 @@ export default function App() {
                 "Use Earth text and paint styles. Bind spacing and radius variables instead of typing one-off values. Publish this file to share the library.",
               ],
             ].map(([title, body]) => (
-              <article className="rounded-xl bg-white p-6" key={title}>
+              <article className="rounded-xl bg-white p-6 text-[#17160F]" key={title}>
                 <h3 className="mb-3 font-semibold text-[20px] leading-7">{title}</h3>
                 <p className="text-[16px] leading-6 text-[#6A594A]">{body}</p>
               </article>
